@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英単語４択クイズ（全50セット）</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --secondary: #e2e8f0;
+      --secondary-hover: #cbd5e1;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --error-bg: #fee2e2;
+      --error-text: #991b1b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 12px;
+    }
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 8px 0;
+      line-height: 1.3;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 12px 0 10px 0;
+      line-height: 1.35;
+    }
+    .sub-info {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 10px 0 6px 0;
+      font-size: 14px;
+    }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 8px 0 14px 0;
+    }
+    .radio-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      background: #fff;
+      font-size: 15px;
+    }
+    .radio-item input {
+      transform: scale(1.2);
+      margin: 0;
+    }
+    button {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--text);
+    }
+    .btn-secondary:hover {
+      background: var(--secondary-hover);
+    }
+    .btn-choice {
+      background: #f8fafc;
+      color: var(--text);
+      border: 1.5px solid #cbd5e1;
+      text-align: left;
+      margin-bottom: 8px;
+      font-size: 16px;
+      padding: 12px 14px;
+    }
+    .btn-choice:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .btn-small {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+    .translation {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 6px 0 14px 0;
+    }
+    .choice-header {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 12px 0 8px 0;
+    }
+    .alert-error {
+      background: var(--error-bg);
+      color: var(--error-text);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin: 10px 0;
+    }
+    .alert-success {
+      background: var(--success-bg);
+      color: var(--success-text);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin: 10px 0;
+    }
+    .alert-info {
+      background: #e0f2fe;
+      color: #075985;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin: 10px 0;
+    }
+    .set-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>英単語４択クイズ（全50セット・各20題）</h1>
+    <div class="sub-info">単語帳データ内蔵版（利用期限：2027年2月25日／深夜0時〜朝6時は利用停止）</div>
+    <div id="app"></div>
+  </div>
+
+  <script>
+    // ==== 設定（必要に応じてGASのWebアプリURLを設定してください） ====
+    const GAS_WEBAPP_URL = ""; // 例: "https://script.google.com/macros/s/XXXXX/exec"
+    const SET_SIZE = 20;
+    const TOTAL_SETS = 50;
+    const STORAGE_KEY_ROOT = "tango_4taku_50sets_v1";
+
+    // ==== 単語データ（単語帳2026-12-5.xlsx より先頭1,000語＝20題×50セット） ====
+    const VOCAB_DATA = [
+      {"no":1,"word":"reservation","meaning":"予約","example":"You need a reservation for this park.","translation":"この公園では予約が必要です。"},
+      {"no":2,"word":"cancel","meaning":"取り消す","example":"We had to cancel our reservation.","translation":"私たちは予約を取り消さなければなりませんでした。"},
+      {"no":3,"word":"attract","meaning":"引きつける","example":"The city wants to attract more tourists.","translation":"その市はより多くの観光客を呼び込みたいと考えています。"},
+      {"no":4,"word":"tourist","meaning":"観光客","example":"Many tourists visit Japan every year.","translation":"毎年多くの観光客が日本を訪れます。"},
+      {"no":5,"word":"foreign","meaning":"外国の","example":"Some foreign visitors cannot read the signs.","translation":"外国人旅行者の中にはその標識を読めない人もいます。"},
+      {"no":6,"word":"abroad","meaning":"外国へ、海外で","example":"She plans to study abroad next year.","translation":"彼女は来年海外留学する予定です。"},
+      {"no":7,"word":"passenger","meaning":"乗客","example":"All passengers must wear seat belts.","translation":"すべての乗客はシートベルトを着用しなければなりません。"},
+      {"no":8,"word":"departure","meaning":"出発","example":"The flight departure was delayed by an hour.","translation":"その便の出発は1時間遅れました。"},
+      {"no":9,"word":"arrival","meaning":"到着","example":"We are waiting for his arrival at the station.","translation":"私たちは駅で彼の到着を待っています。"},
+      {"no":10,"word":"luggage","meaning":"手荷物","example":"Please keep your luggage with you.","translation":"手荷物はご自身でお持ちください。"},
+      {"no":11,"word":"passport","meaning":"パスポート、旅券","example":"Don't forget to bring your passport.","translation":"パスポートを持っていくのを忘れないでください。"},
+      {"no":12,"word":"currency","meaning":"通貨","example":"You can exchange currency at the airport.","translation":"空港で通貨を両替できます。"},
+      {"no":13,"word":"accommodation","meaning":"宿泊施設","example":"We booked cheap accommodation near the beach.","translation":"私たちはビーチの近くに安価な宿泊施設を予約しました。"},
+      {"no":14,"word":"sightseeing","meaning":"観光","example":"We spent the afternoon sightseeing in Kyoto.","translation":"私たちは午後は京都で観光して過ごしました。"},
+      {"no":15,"word":"guidebook","meaning":"ガイドブック","example":"I bought a guidebook before the trip.","translation":"旅行の前にガイドブックを買いました。"},
+      {"no":16,"word":"souvenir","meaning":"お土産","example":"She bought souvenirs for her family.","translation":"彼女は家族にお土産を買いました。"},
+      {"no":17,"word":"delay","meaning":"遅れる、遅れ","example":"There was a delay on the train line.","translation":"その路線で遅れがありました。"},
+      {"no":18,"word":"platform","meaning":"ホーム、プラットフォーム","example":"The train leaves from platform three.","translation":"その電車は3番ホームから出発します。"},
+      {"no":19,"word":"fare","meaning":"運賃","example":"The bus fare went up last month.","translation":"バスの運賃は先月上がりました。"},
+      {"no":20,"word":"destination","meaning":"目的地","example":"We finally reached our destination.","translation":"私たちはついに目的地に到着しました。"},
+      {"no":21,"word":"environment","meaning":"環境","example":"We must protect the natural environment.","translation":"私たちは自然環境を守らなければなりません。"},
+      {"no":22,"word":"pollution","meaning":"汚染","example":"Air pollution is a serious problem in big cities.","translation":"大気汚染は大都市の深刻な問題です。"},
+      {"no":23,"word":"recycle","meaning":"リサイクルする","example":"We recycle paper, glass, and cans.","translation":"私たちは紙や瓶、缶をリサイクルします。"},
+      {"no":24,"word":"resource","meaning":"資源","example":"Water is a precious natural resource.","translation":"水は貴重な天然資源です。"},
+      {"no":25,"word":"climate","meaning":"気候","example":"The climate here is mild all year round.","translation":"ここの気候は一年中温暖です。"},
+      {"no":26,"word":"temperature","meaning":"気温、温度","example":"The temperature dropped below zero last night.","translation":"昨夜は気温が氷点下まで下がりました。"},
+      {"no":27,"word":"forecast","meaning":"予報、予報する","example":"The weather forecast says it will rain tomorrow.","translation":"天気予報では明日は雨だと言っています。"},
+      {"no":28,"word":"earthquake","meaning":"地震","example":"A strong earthquake hit the area yesterday.","translation":"昨日その地域を強い地震が襲いました。"},
+      {"no":29,"word":"disaster","meaning":"災害","example":"People helped each other after the disaster.","translation":"災害の後、人々は助け合いました。"},
+      {"no":30,"word":"emergency","meaning":"緊急事態","example":"Call this number in an emergency.","translation":"緊急時にはこの番号に電話してください。"},
+      {"no":31,"word":"prevent","meaning":"防ぐ、予防する","example":"Washing hands helps prevent illness.","translation":"手を洗うことは病気を防ぐのに役立ちます。"},
+      {"no":32,"word":"protect","meaning":"守る、保護する","example":"Wear a hat to protect yourself from the sun.","translation":"日差しから身を守るために帽子をかぶりなさい。"},
+      {"no":33,"word":"danger","meaning":"危険","example":"Children should stay away from danger.","translation":"子どもたちは危険から遠ざかるべきです。"},
+      {"no":34,"word":"safe","meaning":"安全な","example":"Is it safe to drink tap water here?","translation":"ここで水道水を飲んでも安全ですか？"},
+      {"no":35,"word":"health","meaning":"健康","example":"Good sleep is important for your health.","translation":"十分な睡眠は健康にとって大切です。"},
+      {"no":36,"word":"habit","meaning":"習慣","example":"Reading every day is a good habit.","translation":"毎日読書をするのは良い習慣です。"},
+      {"no":37,"word":"exercise","meaning":"運動、運動する","example":"She gets regular exercise at the gym.","translation":"彼女はジムで定期的に運動をしています。"},
+      {"no":38,"word":"diet","meaning":"食事、食生活","example":"A balanced diet keeps you healthy.","translation":"バランスの取れた食事は健康を保ちます。"},
+      {"no":39,"word":"symptom","meaning":"症状","example":"Tell the doctor if you have any symptoms.","translation":"症状があれば医師に伝えてください。"},
+      {"no":40,"word":"medicine","meaning":"薬、医学","example":"Take this medicine after meals.","translation":"食後にこの薬を飲んでください。"},
+      {"no":41,"word":"improve","meaning":"改善する、上達する","example":"My English has improved a lot this year.","translation":"私の英語は今年かなり上達しました。"},
+      {"no":42,"word":"develop","meaning":"発達する、開発する","example":"The company developed a new app.","translation":"その会社は新しいアプリを開発しました。"},
+      {"no":43,"word":"increase","meaning":"増える、増やす","example":"The number of visitors increased last year.","translation":"昨年、訪問者数が増えました。"},
+      {"no":44,"word":"decrease","meaning":"減る、減らす","example":"We need to decrease waste at school.","translation":"学校でのゴミを減らす必要があります。"},
+      {"no":45,"word":"compare","meaning":"比較する","example":"Compare the two prices before buying.","translation":"買う前に2つの価格を比較してください。"},
+      {"no":46,"word":"choose","meaning":"選ぶ","example":"You can choose any seat you like.","translation":"好きな席をどれでも選べます。"},
+      {"no":47,"word":"decide","meaning":"決める、決心する","example":"We decided to stay home today.","translation":"私たちは今日家にいることに決めました。"},
+      {"no":48,"word":"prepare","meaning":"準備する","example":"I need to prepare for tomorrow's test.","translation":"明日のテストの準備をする必要があります。"},
+      {"no":49,"word":"explain","meaning":"説明する","example":"Can you explain this rule to me?","translation":"このルールを私に説明してもらえますか？"},
+      {"no":50,"word":"understand","meaning":"理解する","example":"I don't understand what you mean.","translation":"あなたの言っている意味がわかりません。"},
+      {"no":51,"word":"remember","meaning":"覚えている、思い出す","example":"I can't remember his phone number.","translation":"彼の電話番号を思い出せません。"},
+      {"no":52,"word":"forget","meaning":"忘れる","example":"Don't forget to lock the door.","translation":"ドアに鍵をかけるのを忘れないでください。"},
+      {"no":53,"word":"believe","meaning":"信じる","example":"I believe you are telling the truth.","translation":"あなたが本当のことを言っていると信じています。"},
+      {"no":54,"word":"expect","meaning":"予期する、期待する","example":"We expect a lot of people to come.","translation":"多くの人が来ることを期待しています。"},
+      {"no":55,"word":"hope","meaning":"望む、希望","example":"I hope you get well soon.","translation":"早く良くなることを願っています。"},
+      {"no":56,"word":"wish","meaning":"願う、祈る、願い","example":"I wish I could fly like a bird.","translation":"鳥のように空を飛べたらいいのにと思います。"},
+      {"no":57,"word":"worry","meaning":"心配する、心配","example":"Don't worry about the exam.","translation":"試験のことを心配しないでください。"},
+      {"no":58,"word":"care","meaning":"気にする、世話をする","example":"Take care of yourself on the trip.","translation":"旅行中は体に気をつけてください。"},
+      {"no":59,"word":"share","meaning":"共有する、分け合う","example":"They share an umbrella in the rain.","translation":"彼らは雨の中、傘を分け合っています。"},
+      {"no":60,"word":"join","meaning":"参加する、加わる","example":"Would you like to join our club?","translation":"私たちのクラブに参加しませんか？"},
+      {"no":61,"word":"attend","meaning":"出席する","example":"Many students attended the ceremony.","translation":"多くの生徒がその式典に出席しました。"},
+      {"no":62,"word":"participate","meaning":"参加する","example":"Everyone can participate in the event.","translation":"誰でもそのイベントに参加できます。"},
+      {"no":63,"word":"support","meaning":"支える、応援する、支援","example":"My family always supports my dream.","translation":"私の家族はいつも私の夢を応援してくれます。"},
+      {"no":64,"word":"encourage","meaning":"励ます、促す","example":"Our teacher encourages us to speak English.","translation":"私たちの先生は英語を話すように励ましてくれます。"},
+      {"no":65,"word":"invite","meaning":"招待する","example":"Ken invited me to his birthday party.","translation":"ケンが私を誕生日パーティーに招待してくれました。"},
+      {"no":66,"word":"accept","meaning":"受け入れる、承諾する","example":"She accepted the gift with a smile.","translation":"彼女は笑顔でその贈り物を受け取りました。"},
+      {"no":67,"word":"refuse","meaning":"断る、拒否する","example":"He refused to answer the question.","translation":"彼はその質問に答えるのを拒否しました。"},
+      {"no":68,"word":"agree","meaning":"賛成する、同意する","example":"I completely agree with your opinion.","translation":"私はあなたの意見に完全に賛成です。"},
+      {"no":69,"word":"disagree","meaning":"反対する、意見が合わない","example":"They disagreed on how to solve it.","translation":"彼らはそれをどう解決するかで意見が合いませんでした。"},
+      {"no":70,"word":"argue","meaning":"議論する、言い争う","example":"They argued about money yesterday.","translation":"彼らは昨日お金のことで言い争いました。"},
+      {"no":71,"word":"apologize","meaning":"謝る、謝罪する","example":"I must apologize for being late.","translation":"遅刻したことを謝らなければなりません。"},
+      {"no":72,"word":"forgive","meaning":"許す","example":"Please forgive me for my mistake.","translation":"私の間違いを許してください。"},
+      {"no":73,"word":"thank","meaning":"感謝する","example":"Thank you for helping me today.","translation":"今日手伝ってくれてありがとう。"},
+      {"no":74,"word":"appreciate","meaning":"感謝する、鑑賞する","example":"I really appreciate your kindness.","translation":"あなたの親切に心から感謝しています。"},
+      {"no":75,"word":"praise","meaning":"褒める、称賛","example":"The coach praised the team's effort.","translation":"コーチはそのチームの努力を褒めました。"},
+      {"no":76,"word":"complain","meaning":"不平を言う、苦情を言う","example":"Some customers complained about the noise.","translation":"何人かの客が騒音について苦情を言いました。"},
+      {"no":77,"word":"promise","meaning":"約束する、約束","example":"He promised to come back on time.","translation":"彼は時間通りに戻ってくると約束しました。"},
+      {"no":78,"word":"offer","meaning":"申し出る、提供する","example":"She offered to carry my heavy bag.","translation":"彼女は私の重い荷物を運ぶと申し出てくれました。"},
+      {"no":79,"word":"suggest","meaning":"提案する","example":"I suggest going there by train.","translation":"電車で行くことを提案します。"},
+      {"no":80,"word":"advise","meaning":"助言する、勧める","example":"The doctor advised me to rest more.","translation":"医師は私にもっと休むように助言しました。"},
+      {"no":81,"word":"warn","meaning":"警告する、注意を促す","example":"Signs warn people not to swim here.","translation":"標識はここで泳がないようにと警告しています。"},
+      {"no":82,"word":"remind","meaning":"思い出させる","example":"Please remind me to call Mom later.","translation":"後で母に電話するように私に思い出させてください。"},
+      {"no":83,"word":"announce","meaning":"発表する、知らせる","example":"The school announced the winner today.","translation":"学校は今日、優勝者を発表しました。"},
+      {"no":84,"word":"report","meaning":"報告する、報道する、報告","example":"The news reported a big storm.","translation":"ニュースは大きな嵐を報じました。"},
+      {"no":85,"word":"describe","meaning":"描写する、説明する","example":"Can you describe what the bag looks like?","translation":"そのバッグがどんな見た目か説明できますか？"},
+      {"no":86,"word":"mention","meaning":"言及する、述べる","example":"She didn't mention the time of the meeting.","translation":"彼女は会議の時間には触れませんでした。"},
+      {"no":87,"word":"discover","meaning":"発見する","example":"Scientists discovered a new kind of plant.","translation":"科学者たちは新種の植物を発見しました。"},
+      {"no":88,"word":"invent","meaning":"発明する","example":"Who invented the telephone?","translation":"電話を発明したのは誰ですか？"},
+      {"no":89,"word":"create","meaning":"作り出す、創造する","example":"He created a wonderful picture.","translation":"彼は素晴らしい絵を作り出しました。"},
+      {"no":90,"word":"produce","meaning":"生産する、生み出す","example":"This factory produces cars.","translation":"この工場は車を生産しています。"},
+      {"no":91,"word":"build","meaning":"建てる、築く","example":"They built a new bridge over the river.","translation":"彼らは川に新しい橋を架けました。"},
+      {"no":92,"word":"destroy","meaning":"破壊する","example":"The fire destroyed many houses.","translation":"火事は多くの家を破壊しました。"},
+      {"no":93,"word":"repair","meaning":"修理する","example":"My father repaired my bicycle.","translation":"父が私の自転車を修理してくれました。"},
+      {"no":94,"word":"fix","meaning":"直す、固定する","example":"Can you fix this broken chair?","translation":"この壊れた椅子を直せますか？"},
+      {"no":95,"word":"clean","meaning":"掃除する、きれいな","example":"Let's clean the classroom together.","translation":"一緒に教室を掃除しましょう。"},
+      {"no":96,"word":"wash","meaning":"洗う","example":"Wash your hands before eating.","translation":"食べる前に手を洗いなさい。"},
+      {"no":97,"word":"cook","meaning":"料理する、料理人","example":"My brother cooks dinner every Friday.","translation":"兄は毎週金曜日に夕食を作ります。"},
+      {"no":98,"word":"serve","meaning":"提供する、仕える","example":"Breakfast is served until ten.","translation":"朝食は10時まで提供されます。"},
+      {"no":99,"word":"order","meaning":"注文する、注文、順序","example":"Are you ready to order?","translation":"注文する準備はできましたか？"},
+      {"no":100,"word":"pay","meaning":"支払う","example":"I paid by credit card.","translation":"クレジットカードで支払いました。"},
+      {"no":101,"word":"cost","meaning":"費用がかかる、費用","example":"How much does this ticket cost?","translation":"このチケットはいくらかかりますか？"},
+      {"no":102,"word":"spend","meaning":"費やす、過ごす","example":"I spent two hours reading that book.","translation":"その本を読むのに2時間費やしました。"},
+      {"no":103,"word":"save","meaning":"節約する、貯める、救う","example":"She saves money for a new camera.","translation":"彼女は新しいカメラのために 돈을貯めています。"},
+      {"no":104,"word":"afford","meaning":"〜する余裕がある","example":"I can't afford a new smartphone right now.","translation":"今すぐ新しいスマートフォンを買う余裕がありません。"},
+      {"no":105,"word":"borrow","meaning":"借りる","example":"Can I borrow your dictionary?","translation":"あなたの辞書を借りてもいいですか？"},
+      {"no":106,"word":"lend","meaning":"貸す","example":"Tom lent me his umbrella.","translation":"トムが私に傘を貸してくれました。"},
+      {"no":107,"word":"return","meaning":"戻る、返す","example":"Please return the book by Friday.","translation":"金曜日までにその本を返してください。"},
+      {"no":108,"word":"lose","meaning":"失う、負ける","example":"I lost my keys on the way home.","translation":"帰り道に鍵をなくしました。"},
+      {"no":109,"word":"find","meaning":"見つける","example":"I found a wallet on the bench.","translation":"ベンチの上で財布を見つけました。"},
+      {"no":110,"word":"search","meaning":"探す、検索する","example":"I searched for my glasses everywhere.","translation":"メガネをどこでも探しました。"},
+      {"no":111,"word":"check","meaning":"確認する、調べる","example":"Please check your answers carefully.","translation":"答えを注意深く確認してください。"},
+      {"no":112,"word":"test","meaning":"試す、テスト","example":"We tested the new machine today.","translation":"私たちは今日その新しい機械をテストしました。"},
+      {"no":113,"word":"practice","meaning":"練習する、練習","example":"She practices the piano every day.","translation":"彼女は毎日ピアノを練習しています。"},
+      {"no":114,"word":"train","meaning":"訓練する、鍛える、電車","example":"Athletes train hard every morning.","translation":"選手たちは毎朝ハードにトレーニングします。"},
+      {"no":115,"word":"succeed","meaning":"成功する","example":"He succeeded in passing the exam.","translation":"彼はその試験に合格することに成功しました。"},
+      {"no":116,"word":"fail","meaning":"失敗する、不合格になる","example":"Don't be afraid to fail.","translation":"失敗を恐れないでください。"},
+      {"no":117,"word":"try","meaning":"試す、努力する","example":"Let's try doing it one more time.","translation":"もう一度やってみましょう。"},
+      {"no":118,"word":"manage","meaning":"なんとかやり遂げる、経営する","example":"I managed to finish the work on time.","translation":"なんとか時間通りに仕事を終えました。"},
+      {"no":119,"word":"solve","meaning":"解く、解決する","example":"We must solve this problem soon.","translation":"私たちはこの問題を早く解決しなければなりません。"},
+      {"no":120,"word":"happen","meaning":"起こる、起きる","example":"What happened at school today?","translation":"今日学校で何があったの？"},
+      {"no":121,"word":"occur","meaning":"起こる、生じる","example":"The accident occurred early in the morning.","translation":"その事故は早朝に発生しました。"},
+      {"no":122,"word":"appear","meaning":"現れる、〜のように見える","example":"A rainbow appeared in the sky.","translation":"空に虹が現れました。"},
+      {"no":123,"word":"disappear","meaning":"消える","example":"The sun disappeared behind the clouds.","translation":"太陽は雲の後ろに消えました。"},
+      {"no":124,"word":"remain","meaning":"残る、〜のままである","example":"Only a few minutes remained.","translation":"数分しか残っていませんでした。"},
+      {"no":125,"word":"stay","meaning":"滞在する、とどまる","example":"We stayed at a hotel near the station.","translation":"私たちは駅近くのホテルに滞在しました。"},
+      {"no":126,"word":"leave","meaning":"出発する、去る、残す","example":"We leave at seven in the morning.","translation":"私たちは朝7時に出発します。"},
+      {"no":127,"word":"arrive","meaning":"到着する","example":"The bus arrived ten minutes late.","translation":"バスは10分遅れて到着しました。"},
+      {"no":128,"word":"reach","meaning":"着く、届く","example":"We reached the top of the mountain.","translation":"私たちは山の頂上に着きました。"},
+      {"no":129,"word":"visit","meaning":"訪れる、訪問する","example":"I visited my grandparents last Sunday.","translation":"私は先週の日曜日に祖父母を訪ねました。"},
+      {"no":130,"word":"travel","meaning":"旅行する、旅する","example":"He likes to travel around the world.","translation":"彼は世界中を旅するのが好きです。"},
+      {"no":131,"word":"move","meaning":"動く、動かす、引っ越す","example":"Don't move while I take a photo.","translation":"写真を撮る間、動かないでください。"},
+      {"no":132,"word":"carry","meaning":"運ぶ","example":"Can you carry this box for me?","translation":"この箱を運んでくれますか？"},
+      {"no":133,"word":"bring","meaning":"持ってくる、連れてくる","example":"Please bring your notebook tomorrow.","translation":"明日ノートを持ってきてください。"},
+      {"no":134,"word":"take","meaning":"取る、連れて行く、時間がかかる","example":"It takes twenty minutes on foot.","translation":"歩いて20分かかります。"},
+      {"no":135,"word":"send","meaning":"送る","example":"I will send you an email later.","translation":"後でメールを送ります。"},
+      {"no":136,"word":"receive","meaning":"受け取る","example":"Did you receive my message?","translation":"私のメッセージを受け取りましたか？"},
+      {"no":137,"word":"give","meaning":"与える、あげる","example":"She gave me a helpful advice.","translation":"彼女は私に役立つアドバイスをくれました。"},
+      {"no":138,"word":"show","meaning":"見せる、示す","example":"Show me your new drawing.","translation":"あなたの新しい絵を見せてください。"},
+      {"no":139,"word":"tell","meaning":"伝える、話す","example":"Please tell me the truth.","translation":"本当のことを教えてください。"},
+      {"no":140,"word":"ask","meaning":"尋ねる、頼む","example":"I asked the teacher a question.","translation":"私は先生に質問しました。"},
+      {"no":141,"word":"answer","meaning":"答える、答え","example":"Please answer in a complete sentence.","translation":"完全な文で答えてください。"},
+      {"no":142,"word":"reply","meaning":"返事をする、返信","example":"He hasn't replied to my letter yet.","translation":"彼はまだ私の手紙に返事をしていません。"},
+      {"no":143,"word":"call","meaning":"呼ぶ、電話をかける","example":"I'll call you tonight.","translation":"今夜電話しますね。"},
+      {"no":144,"word":"speak","meaning":"話す","example":"Can you speak slowly, please?","translation":"ゆっくり話していただけますか？"},
+      {"no":145,"word":"talk","meaning":"話す、話し合う","example":"Let's talk about our plans.","translation":"私たちの計画について話しましょう。"},
+      {"no":146,"word":"say","meaning":"言う","example":"What did you say just now?","translation":"今なんて言いましたか？"},
+      {"no":147,"word":"listen","meaning":"聞く、耳を傾ける","example":"Listen carefully to the announcement.","translation":"アナウンスをよく聞いてください。"},
+      {"no":148,"word":"hear","meaning":"聞こえる、聞く","example":"I heard a strange sound outside.","translation":"外で変な音が聞こえました。"},
+      {"no":149,"word":"watch","meaning":"見る、見守る、腕時計","example":"We watched a movie at home.","translation":"私たちは家で映画を見ました。"},
+      {"no":150,"word":"look","meaning":"見る、〜に見える","example":"Look at the whiteboard, please.","translation":"ホワイトボードを見てください。"},
+      {"no":151,"word":"see","meaning":"見える、会う、わかる","example":"I see what you mean now.","translation":"あなたの言いたいことが今わかりました。"},
+      {"no":152,"word":"read","meaning":"読む","example":"I read an interesting article online.","translation":"オンラインで面白い記事を読みました。"},
+      {"no":153,"word":"write","meaning":"書く","example":"Please write your name at the top.","translation":"一番上に名前を書いてください。"},
+      {"no":154,"word":"draw","meaning":"描く、引く","example":"She drew a cute cat in her notebook.","translation":"彼女はノートにかわいい猫を描きました。"},
+      {"no":155,"word":"open","meaning":"開ける、開いた","example":"Please open the window for fresh air.","translation":"新鮮な空気のために窓を開けてください。"},
+      {"no":156,"word":"close","meaning":"閉める、近い","example":"The store closes at eight p.m.","translation":"その店は午後8時に閉まります。"},
+      {"no":157,"word":"start","meaning":"始める、始まる","example":"The concert starts at six.","translation":"コンサートは6時に始まります。"},
+      {"no":158,"word":"begin","meaning":"始める、始まる","example":"Let's begin the meeting now.","translation":"今、会議を始めましょう。"},
+      {"no":159,"word":"finish","meaning":"終える、終わる","example":"I finished my homework before dinner.","translation":"夕食前に宿題を終えました。"},
+      {"no":160,"word":"end","meaning":"終わる、終わり","example":"The movie had a happy end.","translation":"その映画はハッピーエンドでした。"},
+      {"no":161,"word":"continue","meaning":"続ける、続く","example":"It continued to rain all afternoon.","translation":"午後中ずっと雨が降り続きました。"},
+      {"no":162,"word":"stop","meaning":"止める、止まる","example":"Please stop talking during the test.","translation":"テスト中は話すのをやめてください。"},
+      {"no":163,"word":"wait","meaning":"待つ","example":"Wait a moment, please.","translation":"少々お待ちください。"},
+      {"no":164,"word":"hurry","meaning":"急ぐ","example":"Hurry up, or we'll miss the bus.","translation":"急がないと、バスに乗り遅れますよ。"},
+      {"no":165,"word":"follow","meaning":"従う、ついて行く、追う","example":"Follow the road to the park.","translation":"公園へはその道に沿って行ってください。"},
+      {"no":166,"word":"lead","meaning":"導く、案内する","example":"This path leads to the lake.","translation":"この小道は湖へと続いています。"},
+      {"no":167,"word":"guide","meaning":"案内する、ガイド","example":"A local guide showed us around.","translation":"地元のガイドが私たちを案内してくれました。"},
+      {"no":168,"word":"help","meaning":"助ける、手伝う","example":"Thank you for helping me study.","translation":"勉強を手伝ってくれてありがとう。"},
+      {"no":169,"word":"use","meaning":"使う、利用する","example":"You can use my pen if you need one.","translation":"必要なら私のペンを使っていいですよ。"},
+      {"no":170,"word":"need","meaning":"必要とする、必要","example":"I need some time to think.","translation":"考える時間が少し必要です。"},
+      {"no":171,"word":"want","meaning":"欲しい、〜したい","example":"What do you want for lunch?","translation":"昼食に何が食べたいですか？"},
+      {"no":172,"word":"like","meaning":"好む、〜のような","example":"I like listening to music while walking.","translation":"歩きながら音楽を聴くのが好きです。"},
+      {"no":173,"word":"love","meaning":"愛する、大好きである","example":"She loves playing tennis with friends.","translation":"彼女は友達とテニスをするのが大好きです。"},
+      {"no":174,"word":"enjoy","meaning":"楽しむ","example":"Did you enjoy your summer vacation?","translation":"夏休みは楽しめましたか？"},
+      {"no":175,"word":"prefer","meaning":"〜の方を好む","example":"I prefer tea to coffee.","translation":"私はコーヒーより紅茶の方が好きです。"},
+      {"no":176,"word":"hate","meaning":"嫌う、大嫌いである","example":"I hate getting up early in winter.","translation":"冬に早起きするのが大嫌いです。"},
+      {"no":177,"word":"feel","meaning":"感じる、〜のように感じる","example":"I feel much better today.","translation":"今日はずっと気分が良いです。"},
+      {"no":178,"word":"seem","meaning":"〜のように思われる","example":"He seems tired after the long trip.","translation":"彼は長い旅行の後で疲れているように見えます。"},
+      {"no":179,"word":"become","meaning":"なる","example":"She wants to become a nurse.","translation":"彼女は看護師になりたいと思っています。"},
+      {"no":180,"word":"grow","meaning":"成長する、育つ、栽培する","example":"Vegetables grow fast in summer.","translation":"野菜は夏に早く育ちます。"},
+      {"no":181,"word":"live","meaning":"住む、生きる、生きた","example":"My
