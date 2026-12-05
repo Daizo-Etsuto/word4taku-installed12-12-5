@@ -278,7 +278,6 @@
       if (!GAS_WEBAPP_URL) throw new Error("GAS_WEBAPP_URL が未設定です。");
       const resp = await fetch(GAS_WEBAPP_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ filename: filename, csvBase64: csvBase64 })
       });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
